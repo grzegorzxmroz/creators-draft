@@ -94,9 +94,9 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #fff,0 0 
 
 /* what a post pays */
 .pays{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:14px;margin-top:44px}
-table{border-collapse:separate;border-spacing:0;width:100%;border-radius:24px;background:#f7f7f9;padding:12px 14px 14px;font-variant-numeric:tabular-nums}
+table{border-collapse:separate;border-spacing:0;width:100%;border-radius:24px;background:#f7f7f9;padding:0 14px 14px;font-variant-numeric:tabular-nums}
 th,td{text-align:right;font-weight:400;padding:0 20px;border-radius:0}
-thead th{height:52px;font-size:15px;color:var(--ink2)}thead th svg{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-1.5px}
+thead th{height:64px;padding-top:12px;font-size:15px;color:var(--ink2)}thead th svg{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-1.5px}
 th:first-child{text-align:left}
 tbody th{font-size:27px;font-weight:600;letter-spacing:-.035em}
 tbody td{font-size:19px;letter-spacing:-.02em;color:var(--ink2)}
@@ -217,13 +217,13 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
   .hero{min-height:0}.hero .first{padding-top:26px;padding-bottom:70px}
   .seg{grid-auto-columns:1fr}.seg span{padding:0 4px;height:58px}
   .steps{grid-template-columns:1fr}.steps .dots{height:196px}
-  table{padding:8px 6px 8px;border-radius:20px}th,td{padding:0 10px}thead th{font-size:13px;height:72px;line-height:1.3}thead .v{display:block}thead th svg{display:block;margin:0 0 3px auto}tbody th{font-size:21px}tbody td{font-size:16px}tbody th,tbody td{height:56px}
+  table{padding:0 6px 8px;border-radius:20px}th,td{padding:0 10px}thead th{font-size:13px;height:80px;padding-top:8px;line-height:1.3}thead .v{display:block}thead th svg{display:block;margin:0 0 3px auto}tbody th{font-size:21px}tbody td{font-size:16px}tbody th,tbody td{height:56px}
   .extra{grid-template-columns:1fr;grid-auto-rows:auto}.extra .panel{min-height:0;padding:26px 24px}
   .make{padding:52px 26px 32px;--post:min(392px,100%)}.notes{grid-template-columns:1fr;gap:22px;margin-top:34px}.slot{left:14px;right:14px}.s1 .pin,.s3 .pin{left:-29px}.s2 .pin,.s4 .pin{right:-29px}.won{right:-14px;top:-31px;height:44px;font-size:21px;padding:0 18px}.win{width:min(204px,76%)}.live{font-size:0;gap:0}
   summary{font-size:17px}details p{padding-right:24px}
   .end .first{padding-top:100px}
 }
-@media (max-width:389px){table{padding:6px 4px}th,td{padding:0 6px}tbody th{font-size:18px}tbody td{font-size:14.5px}thead th{font-size:12px}h2{font-size:32px}.pull label{font-size:15px}footer{gap:18px}}
+@media (max-width:389px){table{padding:0 4px 6px}th,td{padding:0 6px}tbody th{font-size:18px}tbody td{font-size:14.5px}thead th{font-size:12px}h2{font-size:32px}.pull label{font-size:15px}footer{gap:18px}}
 @media (max-width:349px){th,td{padding:0 4px}tbody td{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -313,7 +313,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
   <ol class="steps">
     <li class="panel blue"><canvas class="dots" data-icon="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" aria-hidden="true"></canvas><h3>Send us your profile</h3><p>Your followers should be people who run an online store or work for one.</p></li>
     <li class="panel lilac"><canvas class="dots" data-icon="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" aria-hidden="true"></canvas><h3>Make a post</h3><p>Try Pango in a demo store. Show us your first two posts before you publish.</p></li>
-    <li class="panel peach"><canvas class="dots" data-icon="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" aria-hidden="true"></canvas><h3>Get paid</h3><p>Send us your views 7 to 28 days after you post. We pay within 5 working days.</p></li>
+    <li class="panel peach"><canvas class="dots" data-icon="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" aria-hidden="true"></canvas><h3>Get paid</h3><p>Send your view count 7 to 28 days after you post. We pay within 5 working days.</p></li>
   </ol>
 </section>
 
@@ -475,6 +475,9 @@ function read() {
 let ready = false, intro = 0;
 $$('input[name=where]').forEach(r => r.addEventListener('change', () => { where = r.value; if (intro) range.value = goal; stopIntro(); read(); }));
 range.addEventListener('input', read);
+let held = 0;   // a swipe down the page that starts on the slider must not change the answer
+range.addEventListener('pointerdown', () => held = intro ? goal : range.value);
+range.addEventListener('pointercancel', () => { range.value = held; read(); });
 range.addEventListener('keydown', e => {   // arrows move a little, page keys jump to the next amount
   const by = { ArrowRight: 2, ArrowUp: 2, ArrowLeft: -2, ArrowDown: -2 }[e.key], to = { PageUp: AT[Math.min(4, step + 1)], PageDown: AT[Math.max(0, step - 1)] }[e.key];
   if (by === undefined && to === undefined) return; e.preventDefault(); stopIntro(); range.value = to ?? +range.value + by; read();
@@ -530,7 +533,7 @@ if (calm) { [1, 2, 3, 4].forEach(rule); payout(); }
 else seen($('.post', make), () => { [[1, 150], [2, 1050], [3, 1950], [4, 3050]].forEach(([n, t]) => setTimeout(() => { rule(n); scene(n); }, t)); setTimeout(payout, 3950); });
 $$('.note', make).forEach(e => {
   const n = e.dataset.n, s = $('.s' + n, make), look = () => { if (built) { make.dataset.at = n; if (!calm) scene(n); } }, leave = () => { delete make.dataset.at; };
-  e.addEventListener('pointerenter', look); e.addEventListener('click', look); e.addEventListener('pointerleave', leave);
+  e.addEventListener('pointerenter', look); e.addEventListener('pointerleave', leave);
   s.addEventListener('pointerenter', () => { if (built) make.dataset.at = n; }); s.addEventListener('pointerleave', leave);
 });
 
@@ -538,7 +541,7 @@ let wide = innerWidth;
 addEventListener('resize', () => { if (innerWidth === wide && innerWidth < 760) return; wide = innerWidth; big.size(); if (ready) { shape = letters(money(P.pay[step]), sum.getBoundingClientRect(), hero.getBoundingClientRect()); big.to(shape, { still: true }); } icons.forEach(i => i.again()); sparks.size(); if (end) end.again(); });
 
 /* the button in the header shows up when the one on the first screen is gone, and leaves when you reach the form */
-const head = $('#bar'), tops = () => { head.classList.toggle('on', scrollY > 24 && $('#apply').getBoundingClientRect().top > 40); head.classList.toggle('ask', $('.hero .bar').getBoundingClientRect().bottom < 60 && $('#apply').getBoundingClientRect().top > innerHeight * .45); };
+const head = $('#bar'), tops = () => { head.style.visibility = $('#apply').offsetHeight > innerHeight + 20 && $('#apply').getBoundingClientRect().top < -20 ? 'hidden' : ''; head.classList.toggle('on', scrollY > 24 && $('#apply').getBoundingClientRect().top > 40); head.classList.toggle('ask', $('.hero .bar').getBoundingClientRect().bottom < 60 && $('#apply').getBoundingClientRect().top > innerHeight * .45); };
 addEventListener('scroll', tops, { passive: true }); tops();
 
 /* application */
